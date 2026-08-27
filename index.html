@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRON CORE | Modern Fitness Gym</title>
+  
+  <style>
+    /* Global Variables & Reset */
+    :root {
+      --primary: #ff4500;
+      --primary-hover: #e03e00;
+      --bg-dark: #0f1012;
+      --card-bg: #1a1c20;
+      --text-light: #f5f5f5;
+      --text-muted: #9ba1a6;
+      --border-color: #2a2d34;
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(15, 16, 18, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 120px 0 80px;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at 80% 20%, rgba(255, 69, 0, 0.15) 0%, transparent 50%);
+      min-height: 80vh;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-tagline {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    /* Programs Section */
+    .programs {
+      padding: 80px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 35px 25px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* BMI Calculator */
+    .bmi-section {
+      padding: 80px 0;
+      background: #141619;
+    }
+
+    .bmi-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      padding: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      background: #0f1012;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .bmi-result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #0f1012;
+      border-radius: 4px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      padding: 80px 0;
+    }
+
+    .pricing-card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      padding: 40px 30px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: var(--text-light);
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 30px;
+      color: var(--text-muted);
+    }
+
+    .features-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-dark);
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">IRON<span>CORE</span></a>
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#bmi">BMI Calculator</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-tagline">Transform Your Body</p>
+        <h1 class="hero-title">SHAPE YOUR IDEAL PHYSIQUE</h1>
+        <p class="hero-desc">State-of-the-art equipment, personalized workout plans, and certified trainers ready to push you to your peak performance.</p>
+        <a href="#pricing" class="btn">Start Your Journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <h2 class="section-title">Our <span>Programs</span></h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🏋️‍♂️</div>
+          <h3>Strength & Muscle</h3>
+          <p>Heavy compound lifts, progressive overload planning, and hypertrophy workouts to build raw power.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>HIIT & Cardio</h3>
+          <p>High-energy interval circuits designed to maximize calorie burn and improve cardiovascular stamina.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧘‍♂️</div>
+          <h3>Mobility & Yoga</h3>
+          <p>Flexibility training, joint mobility routines, and posture correction for injury prevention.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BMI Calculator -->
+  <section class="bmi-section" id="bmi">
+    <div class="container">
+      <h2 class="section-title">Calculate Your <span>BMI</span></h2>
+      <div class="bmi-wrapper">
+        <form id="bmiForm">
+          <div class="form-group">
+            <label for="weight">Weight (kg):</label>
+            <input type="number" id="weight" placeholder="e.g. 70" required />
+          </div>
+          <div class="form-group">
+            <label for="height">Height (cm):</label>
+            <input type="number" id="height" placeholder="e.g. 175" required />
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Calculate BMI</button>
+        </form>
+        <div class="bmi-result" id="bmiResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2 class="section-title">Membership <span>Plans</span></h2>
+      <div class="grid-3">
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <div class="price">₹1,499<span>/mo</span></div>
+          <ul class="features-list">
+            <li>Standard Gym Floor Access</li>
+            <li>Locker Room Access</li>
+            <li>1 Free Fitness Assessment</li>
+          </ul>
+          <button class="btn" onclick="selectPlan('Basic')">Join Basic</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="badge">POPULAR</div>
+          <h3>Pro Unlimited</h3>
+          <div class="price">₹2,999<span>/mo</span></div>
+          <ul class="features-list">
+            <li>All Gym & Cardio Access</li>
+            <li>Group Fitness Classes</li>
+            <li>Customized Diet Plan</li>
+            <li>Sauna & Steam Bath</li>
+          </ul>
+          <button class="btn" onclick="selectPlan('Pro Unlimited')">Join Pro</button>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Elite Personal</h3>
+          <div class="price">₹5,999<span>/mo</span></div>
+          <ul class="features-list">
+            <li>Includes All Pro Features</li>
+            <li>1-on-1 Personal Trainer</li>
+            <li>Weekly Body Composition Tracking</li>
+            <li>Supplement Consultation</li>
+          </ul>
+          <button class="btn" onclick="selectPlan('Elite Personal')">Join Elite</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 IRON CORE Fitness. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Mobile Navigation Toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // BMI Calculator Logic
+    const bmiForm = document.getElementById('bmiForm');
+    const bmiResult = document.getElementById('bmiResult');
+
+    bmiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const weight = parseFloat(document.getElementById('weight').value);
+      const heightCm = parseFloat(document.getElementById('height').value);
+
+      if (weight > 0 && heightCm > 0) {
+        const heightM = heightCm / 100;
+        const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+        let category = '';
+        let color = '';
+
+        if (bmi < 18.5) {
+          category = 'Underweight';
+          color = '#3498db';
+        } else if (bmi >= 18.5 && bmi < 24.9) {
+          category = 'Normal weight (Healthy)';
+          color = '#2ecc71';
+        } else if (bmi >= 25 && bmi < 29.9) {
+          category = 'Overweight';
+          color = '#f39c12';
+        } else {
+          category = 'Obese';
+          color = '#e74c3c';
+        }
+
+        bmiResult.style.display = 'block';
+        bmiResult.innerHTML = `
+          <p style="font-size: 1.1rem; margin-bottom: 5px;">Your BMI: <strong>${bmi}</strong></p>
+          <p style="color: ${color}; font-weight: 700;">${category}</p>
+        `;
+      }
+    });
+
+    // Plan selection alert helper
+    function selectPlan(planName) {
+      alert(`Selected Plan: ${planName}\nBackend integration/checkout attach kar sakte hain.`);
+    }
+  </script>
+</body>
+</html>
